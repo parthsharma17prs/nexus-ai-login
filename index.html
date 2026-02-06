@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Login Prototype</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+
+<body>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="shape shape-4"></div>
+    </div>
+
+    <div class="container">
+        <div class="login-card" id="loginCard">
+            <!-- Left Side -->
+            <div class="login-left">
+                <!-- Branding/Logo -->
+                <div class="brand">
+                    <div class="brand-logo">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                        </svg>
+                    </div>
+                    <span>Nexus AI</span>
+                </div>
+
+                <!-- Decorative Background Elements (Fixed positioning so they don't move with slides) -->
+                <div class="deco-elements">
+                    <div class="deco deco-1"></div>
+                    <div class="deco deco-2"></div>
+                    <div class="deco deco-3"></div>
+                    <div class="deco deco-4"></div>
+                    <div class="deco deco-5"></div>
+                    <div class="deco deco-6"></div>
+                </div>
+
+                <div class="slider-container">
+                    <div class="slider" id="slider">
+                        <div class="slide">
+                            <div class="slide-visual">
+                                <img src="slide1.png" alt="Nutrition">
+                            </div>
+                            <div class="slide-info">
+                                <h2>Smart Scheduling & Routing</h2>
+                                <p>Optimized calendar management with AI-driven routing for your daily tasks.</p>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <div class="slide-visual">
+                                <img src="slide2.png" alt="Gourmet">
+                            </div>
+                            <div class="slide-info">
+                                <h2>Quality Lifestyle Tracking</h2>
+                                <p>Monitor your health and diet with intelligent stats that evolve with you.</p>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <div class="slide-visual">
+                                <img src="slide3.png" alt="Community">
+                            </div>
+                            <div class="slide-info">
+                                <h2>Collaborative Rewards</h2>
+                                <p>Join a community of high-achievers and earn rewards as you progress.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pagination">
+                    <span class="dot active"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+            </div>
+
+            <!-- Right Side -->
+            <div class="login-right">
+                <div class="form-header">
+                    <h1>Welcome Back</h1>
+                    <p>Enter your details to access your account</p>
+                </div>
+
+                <div class="form-content" id="formContent">
+                    <div class="google-btn-container">
+                        <button class="google-btn">
+                            <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
+                            Sign in with Google
+                        </button>
+                    </div>
+
+                    <div class="divider">
+                        <span>or continue with email</span>
+                    </div>
+
+                    <form id="loginForm">
+                        <div class="input-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" placeholder="name@company.com" required>
+                        </div>
+                        <div class="input-group">
+                            <div class="label-row">
+                                <label for="password">Password</label>
+                                <a href="#" class="forgot-link">Forgot?</a>
+                            </div>
+                            <input type="password" id="password" placeholder="••••••••" required>
+                        </div>
+                        <button type="submit" class="submit-btn" id="submitBtn">Sign In to Dashboard</button>
+                    </form>
+
+                    <p class="signup-link">New here? <a href="#">Create an account</a></p>
+                </div>
+
+                <!-- Processing View -->
+                <div class="processing-view hidden" id="processingView">
+                    <div class="loader">
+                        <svg viewBox="0 0 100 100">
+                            <circle class="bg" cx="50" cy="50" r="45"></circle>
+                            <circle class="progress" cx="50" cy="50" r="45"></circle>
+                        </svg>
+                        <div class="loader-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2v20M2 12h20" />
+                                <path d="M12 2l4 4-4 4" />
+                            </svg>
+                        </div>
+                    </div>
+                    <p>Securing your session...</p>
+                </div>
+
+                <!-- Success View -->
+                <div class="success-view hidden" id="successView">
+                    <div class="check-circle">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"
+                            stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </div>
+                    <h3>Access Granted</h3>
+                    <p>Redirecting to your workspace...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
